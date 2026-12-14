@@ -1,4 +1,6 @@
-/* 작품 목록 — 고치면 GitHub에 저장하면 바로 반영돼요 */
+/* 작품 목록 — 고치면 GitHub에 저장하면 바로 반영돼요.
+   그림은 Claude 투표 앱에 올린 파일을 그대로 불러와요(IMG_BASE + 파일 번호). */
+window.IMG_BASE = "https://6ce0c696-f147-4de2-b5e3-07ad198280cb.frame.claudeusercontent.com/_blob/";
 window.WORKS = [
  {
   "key": "cup-1",
@@ -7,8 +9,9 @@ window.WORKS = [
   "title": "에너지를 뿜뿜 내표범",
   "author": "1학년 1반 김나현",
   "desc": "치타처럼 빠르고 활기차게 학교생활을 즐기는 우리들의 모습을 생각하며 만들었어요. 학교 로고 컵을 안고 기분 좋게 웃는 표범처럼 달달카페 음료 한 잔 마시고 오늘 하루도 1등처럼 힘차게 보내봐요!",
-  "thumb": "images/cup-01-front.png",
-  "card": "images/cup-01-card.png"
+  "front": "bc2454402c6ef8374dae8ef576df8c39",
+  "grid": "bc2b9d4615e6325d00251eeec6bbf507",
+  "back": "e5e3ca5b1c3380f83464ac1b5127bdaa"
  },
  {
   "key": "cup-2",
@@ -17,8 +20,9 @@ window.WORKS = [
   "title": "달달하냥? 달달하다냥!",
   "author": "2학년 소나무반 김민준",
   "desc": "학교생활의 피로를 한 방에 날려버릴 '당 충전의 순간'을 생각하며 만들었어요. 청암학교 로고 컵을 쥐고 하트를 뿜어내는 냥이처럼, 마시는 순간 스트레스 0%, 행복 200% 충전 완료!",
-  "thumb": "images/cup-02-front.png",
-  "card": "images/cup-02-card.png"
+  "front": "a6e1ebd79ffaaf57605e48ed66b9123b",
+  "grid": "1b192f4033dd077304e22d97863afa54",
+  "back": "43488fb3fe7e076a1216c6739e41c2be"
  },
  {
   "key": "cup-3",
@@ -27,8 +31,9 @@ window.WORKS = [
   "title": "신나는 달달토끼의 카페 타임",
   "author": "2학년 1반 소나무반 김영서",
   "desc": "달달카페에 오면 저절로 춤추고 싶어지는 마음을 생각하며 만들었어요. 분홍 리본을 단 하얀 토끼가 음료를 들고 신나게 춤추는 모습이에요. 뒷면 로고에는 윙크하는 토끼 얼굴과 반짝이, 음표를 넣었어요!",
-  "thumb": "images/cup-03-front.png",
-  "card": "images/cup-03-card.png"
+  "front": "45e33832cd1de1d2c415f45ce97b2147",
+  "grid": "7833a9ea7bf18462360a1c45f344db7b",
+  "back": "1e3cc51cfc5c5b6ed59d635f0d911510"
  },
  {
   "key": "cup-4",
@@ -37,8 +42,9 @@ window.WORKS = [
   "title": "따끈따끈 밥솥이의 달달 충전",
   "author": "2학년 1반 소나무반 김가온",
   "desc": "갓 지은 밥처럼 따뜻한 마음을 전하는 밥솥 캐릭터를 생각하며 만들었어요. 밥 대신 달콤한 음료를 끓여 주는 밥솥이가 '달달' 컵을 들고 엄지척! 뒷면 로고는 밥솥 화면 속 윙크 얼굴로 '달달Cafe'를 표현했어요.",
-  "thumb": "images/cup-04-front.png",
-  "card": "images/cup-04-card.png"
+  "front": "eb972fd74d1c8a54315cf2f496a8ec5a",
+  "grid": "0ff40f2ca2de0b83dacfb1c98ca102ba",
+  "back": "6de221da8b21101147a5b9612986f97e"
  },
  {
   "key": "cup-5",
@@ -47,8 +53,9 @@ window.WORKS = [
   "title": "컵 속에 퐁당! 달달냥이",
   "author": "2학년 2반 이연수",
   "desc": "'귀여움 한 스푼, 달달함 두 스푼'으로 당 충전하는 시간을 생각하며 만들었어요. 고양이마저 컵 안에 쏙 들어가 나올 줄 모르는 마성의 '달달카페'와, 언제나 든든하고 멋진 우리 '청암학교'의 매력을 앞뒤로 꽉 채웠습니다.",
-  "thumb": "images/cup-05-front.png",
-  "card": "images/cup-05-card.png"
+  "front": "992679d4e0218c1a6ab90c26e3225907",
+  "grid": "2a398e4c7b845c4914a197ee462f1bb6",
+  "back": "aebc58a39689a551bd72b40557ede3fb"
  },
  {
   "key": "cup-6",
@@ -57,8 +64,9 @@ window.WORKS = [
   "title": "목 빠지게 기다린 달달 타임!",
   "author": "2학년 2반 김현민",
   "desc": "일상에 지친 청암학교 친구들과 선생님들이 달달카페의 음료를 한 모금 쭉 마시고, 기린처럼 목을 쭉 뻗어 기운을 내길 바라는 마음을 담았습니다!",
-  "thumb": "images/cup-06-front.png",
-  "card": "images/cup-06-card.png"
+  "front": "3e16310d08053a6540fe7cebe68ef459",
+  "grid": "e41bc68f9ce20ca030cfcba369773232",
+  "back": "c730ba53add7d3ea67d31f542559a8f0"
  },
  {
   "key": "cup-7",
@@ -67,8 +75,9 @@ window.WORKS = [
   "title": "청암을 지키는 1일 1커피 호랑이, ‘달호’",
   "author": "2학년 3반 배선준",
   "desc": "무서운 호랑이도 달달카페 앞에서는 사르르 녹아내린다는 콘셉트의 디자인입니다. 이 머그컵과 함께라면 매일매일이 '달달한 하루'가 될 거예요!",
-  "thumb": "images/cup-07-front.png",
-  "card": "images/cup-07-card.png"
+  "front": "fb27caf5dac44351bfbe9556843824b0",
+  "grid": "0b93e1a5aec7c15c952347a0aa0cd2cb",
+  "back": "564d6a9ec619ee4527625a444eabe25b"
  },
  {
   "key": "cup-8",
@@ -77,8 +86,9 @@ window.WORKS = [
   "title": "AI-달달봇: Cafe-in & Charge",
   "author": "2학년 3반 송예성",
   "desc": "\"AI가 미래를 바꾼다면, 달달봇은 우리의 쉬는 시간을 바꿉니다!\"",
-  "thumb": "images/cup-08-front.png",
-  "card": "images/cup-08-card.png"
+  "front": "b44e5c36e96b8f0c5db2b475d6eedc27",
+  "grid": "3c3b1cb6a7a7e9fbbf576219c30f1bef",
+  "back": "05d1eb34e006d005791d9dbd7d96998f"
  },
  {
   "key": "cup-9",
@@ -87,8 +97,9 @@ window.WORKS = [
   "title": "꿀벌, 학교에 꿀잼을 뿌리다",
   "author": "3학년 1반 진달래반 이가현",
   "desc": "이 작품은 매일 반복되는 학교생활이 ‘꿀잼’이 되길 바라는 마음으로 만들었어요. 수많은 AI 벌꿀 시안 중에서 가장 달콤하고 행복해 보이는 녀석을 골라 우리 학교만의 특별한 ‘꿀벌 캐릭터’로 완성했습니다. 등굣길이 항상 달콤하길 바랍니다!",
-  "thumb": "images/cup-09-front.png",
-  "card": "images/cup-09-card.png"
+  "front": "ec5409ef616ce022b66653bb583acd1f",
+  "grid": "9841773e06be4b5db68cb1eeab4f2a14",
+  "back": "91ec1607305de7b8136e861ab3c33fd5"
  },
  {
   "key": "cup-10",
@@ -97,8 +108,9 @@ window.WORKS = [
   "title": "느려도 달달하게, '달북이'의 카페 타임",
   "author": "3학년 1(진달래)반 이현규",
   "desc": "느릿느릿 걸어가도 항상 마음만은 따뜻한 거북이 '달북이'예요! 청암학교 친구들이 수업 끝나고 달달카페 머그컵을 들었을 때, 세상에서 가장 달콤하고 여유로운 쉬는 시간을 선물하고 싶어서 만들어보았습니다. 달달카페에서 '달북이'와 함께 달콤한 음료 한 잔 하며 오늘 하루도 파이팅 해요!",
-  "thumb": "images/cup-10-front.png",
-  "card": "images/cup-10-card.png"
+  "front": "e9bde15ecd131e52d77098b5257a5cfc",
+  "grid": "d53254dd4209b1f1b9158bac863c7f76",
+  "back": "6e25c227bbe8838d3513cdc6ce5e80b4"
  },
  {
   "key": "cup-11",
@@ -107,8 +119,9 @@ window.WORKS = [
   "title": "등교 전 5분! 달달냥 충전소",
   "author": "3학년 1반 진달래반 장민준",
   "desc": "\"아~ 등교하기 싫어!\" 할 때, \"공부하기 싫어!\" 할 때... 그럴 때 있지 않으셨나요? 이 작품은 그런 지루한 학교생활에 '달달함'이라는 킥(kick)을 주는 컵이에요.",
-  "thumb": "images/cup-11-front.png",
-  "card": "images/cup-11-card.png"
+  "front": "4373c4f31fb41eb05cca7547149f28f2",
+  "grid": "fabab1b590e8e806c4d4f88af812a5e5",
+  "back": "b39657281e34a62d22a6ddf9a62c330f"
  },
  {
   "key": "cup-12",
@@ -117,8 +130,9 @@ window.WORKS = [
   "title": "달콤한 온기를 나누는 손길",
   "author": "3학년 2반 우상진",
   "desc": "성실함의 상징인 시바견이 가진 특유의 충직하고 정직한 이미지는 바리스타 교육과 음료 제조 과정에 진심을 다하는 청암학교 학생들의 태도를 대변합니다.",
-  "thumb": "images/cup-12-front.png",
-  "card": "images/cup-12-card.png"
+  "front": "52239182852215511df7eeb368712049",
+  "grid": "8677a6fcff516a4dc8f68cff8bc6b937",
+  "back": "d697ebf26be77909e86efa9e82d67673"
  },
  {
   "key": "cup-13",
@@ -127,8 +141,9 @@ window.WORKS = [
   "title": "앵무새도 반한 짹짹 달달타임",
   "author": "3학년 2반 여재윤",
   "desc": "다채로운 색깔을 가진 앵무새처럼 개성 넘치고 활기찬 우리 학교의 모습을 생각하며 만들었어요. 하트가 그려진 따뜻한 음료 한 잔을 건네는 앵무새 바리스타처럼, 달달카페가 선생님과 친구들에게 언제나 반갑고 기분 좋은 에너지가 되는 공간이길 바라는 마음을 담았습니다.",
-  "thumb": "images/cup-13-front.png",
-  "card": "images/cup-13-card.png"
+  "front": "d643c4cbb5d5f469e55ed0abe39ae958",
+  "grid": "9023eb6db347396e898b8cce010bdc53",
+  "back": "65af051fa61836075dc5d464ec69b5c6"
  },
  {
   "key": "cup-14",
@@ -137,8 +152,9 @@ window.WORKS = [
   "title": "공부는 파랑새가 할게, 당 충전은 누가 할래?",
   "author": "3학년 2반 박재연",
   "desc": "파랑새는 행복을 가져다준다는 사실, 알고 계셨나요? 청암학교 달달카페를 찾는 모든 학생들에게 스트레스 대신 ‘달콤한 행복’을 선물하고 싶었습니다.",
-  "thumb": "images/cup-14-front.png",
-  "card": "images/cup-14-card.png"
+  "front": "479ad5db59103e691e61f85b498d3fa2",
+  "grid": "ebd151c789803ae705c6cbacb7e388b2",
+  "back": "81f50d4db41cd02d9be0739e2a39db4f"
  },
  {
   "key": "cup-15",
@@ -147,8 +163,9 @@ window.WORKS = [
   "title": "공부하다 멍~할 땐 달달푸들!",
   "author": "3학년 2반 양유진",
   "desc": "수업 시간에 턱 괴고 쉬고 싶은 우리들의 현실 모습을 생각하며 만들었어요. 귀여운 푸들이 컵에 턱을 괸 채 달콤한 음료로 당 충전하는 모습을 담았습니다.",
-  "thumb": "images/cup-15-front.png",
-  "card": "images/cup-15-card.png"
+  "front": "b34f5bc4d9379ab250bc4eb23d78ba50",
+  "grid": "d0a822e578a315c324576bb3715574ee",
+  "back": "6c116439faadeaca13d58c3aefeceb91"
  },
  {
   "key": "cup-16",
@@ -157,8 +174,9 @@ window.WORKS = [
   "title": "당 충전 완료! 달달카페 토끼",
   "author": "3학년 2반 이소민",
   "desc": "학교생활 중 지치고 졸릴 때 달달카페 음료 한 잔으로 에너지를 'ON' 시키는 우리들의 모습을 귀여운 분홍 토끼로 표현했어요! 컵을 꼬옥 끌어안은 토끼 디자인은 물론, 뒷면 학교 로고에도 토끼 귀와 표정을 쏙 넣어 귀여움을 더했습니다.",
-  "thumb": "images/cup-16-front.png",
-  "card": "images/cup-16-card.png"
+  "front": "44c21b16005c2d6a29dfee7000133eea",
+  "grid": "53355d4c6b0a443da130f191507ade75",
+  "back": "7e3bff243b3d2652881b52ffe7a6f24b"
  },
  {
   "key": "cup-17",
@@ -167,8 +185,9 @@ window.WORKS = [
   "title": "달달카페 1일 알바냥, 청암이",
   "author": "3학년 2반 양유진",
   "desc": "\"주문하신 달달한 행복 한 잔 나왔다냥!\" 청암학교 달달카페에 특별 채용된 신입 알바생 고양이 '청암이'입니다. 가슴팍에 커다란 하트 명찰을 달고, 피곤한 친구들에게 따뜻한 음료와 심쿵 에너지를 배달해 줘요.",
-  "thumb": "images/cup-17-front.png",
-  "card": "images/cup-17-card.png"
+  "front": "2ea1508d674310c9a7e8aff14a277d44",
+  "grid": "e8a5bd1ae85f1177683a210ca5587013",
+  "back": "f2cebd250d121bc140d429d81bacc557"
  },
  {
   "key": "cup-18",
@@ -177,8 +196,9 @@ window.WORKS = [
   "title": "청암의 행복을 한 컵에 담았양!",
   "author": "3학년 1반 이현규",
   "desc": "마실수록 기분이 좋아지는 '달달한 학교생활'을 생각하며 만들었어요. \"커피 한 잔 할래양?\" 하고 말을 거는 듯한 귀여운 양 캐릭터가 포인트예요. 뒷면 로고에도 우리 학교 마크를 포근한 양털 구름으로 감싸 안아주었답니다.",
-  "thumb": "images/cup-18-front.png",
-  "card": "images/cup-18-card.png"
+  "front": "456e5c42092f2a98a7ab69b9abe43566",
+  "grid": "b964496b0fd17a74b3ebefecb38a3f9e",
+  "back": "40a56814b553ec66775aabf3a2f84210"
  },
  {
   "key": "cup-19",
@@ -187,8 +207,9 @@ window.WORKS = [
   "title": "달달함에 젖소, 커피에 빠졌소",
   "author": "2학년 3반 김사랑",
   "desc": "학교생활의 피로를 싹 날려줄 달달카페의 새로운 마스코트 ‘달달하소’입니다! 커피를 꼭 끌어안고 행복하게 음미하는 젖소의 모습을 담아, 보는 것만으로도 미소 짓게 만듭니다. 하루의 시작, 달달우와 함께 커피 한 잔으로 '달달함'을 충전하세요!",
-  "thumb": "images/cup-19-front.png",
-  "card": "images/cup-19-card.png"
+  "front": "67b34af4d9f9d03a01085057409bd6ab",
+  "grid": "0b96104839d9374e1b0fee00d5082f77",
+  "back": "28fd9b3b85a69727f6d654de492bed58"
  },
  {
   "key": "cup-20",
@@ -197,8 +218,9 @@ window.WORKS = [
   "title": "어서 오세요! 달달카페 여우 점원",
   "author": "2학년 2반 대나무반 이현숙",
   "desc": "친구들을 반갑게 맞이하는 여우 점원을 생각하며 만들었어요. 간판을 가리키며 \"여기가 달달카페야!\" 하고 웃는 여우예요. 뒷면 로고에는 쏙 내민 여우 귀와 달달카페 컵을 넣었어요!",
-  "thumb": "images/cup-20-front.png",
-  "card": "images/cup-20-card.png"
+  "front": "fae64489932fcc05c30a84c6e5bb5457",
+  "grid": "78f821d5cddca643ca16884455164526",
+  "back": "0cae37cf1105618023e70e38853998dc"
  },
  {
   "key": "char-1",
@@ -207,9 +229,8 @@ window.WORKS = [
   "title": "",
   "author": "전공과 2-1 유우정",
   "desc": "",
-  "thumb": "images/char-1-1.png",
   "imgs": [
-   "images/char-1-1.png"
+   "c846f91aef6968d74a9a32734f24e157"
   ]
  },
  {
@@ -219,10 +240,9 @@ window.WORKS = [
   "title": "",
   "author": "고등학교 2-1 이수연",
   "desc": "",
-  "thumb": "images/char-2-1.png",
   "imgs": [
-   "images/char-2-1.png",
-   "images/char-2-2.png"
+   "f2bd6888904a123b4ac184459d441636",
+   "841da244995c7bf7a3a8ecbbb52c58df"
   ]
  },
  {
@@ -232,9 +252,8 @@ window.WORKS = [
   "title": "",
   "author": "고등학교 1-2 이태헌",
   "desc": "",
-  "thumb": "images/char-3-1.png",
   "imgs": [
-   "images/char-3-1.png"
+   "bd5203264ac0b345c32d83cc8ac36096"
   ]
  },
  {
@@ -244,9 +263,8 @@ window.WORKS = [
   "title": "",
   "author": "고등학교 1-2 임나이",
   "desc": "",
-  "thumb": "images/char-4-1.png",
   "imgs": [
-   "images/char-4-1.png"
+   "4c18c396710721ce2b1cf9b8200862af"
   ]
  },
  {
@@ -256,9 +274,8 @@ window.WORKS = [
   "title": "",
   "author": "고등학교 1-2 최동우",
   "desc": "",
-  "thumb": "images/char-5-1.png",
   "imgs": [
-   "images/char-5-1.png"
+   "0ac66ffd724ffbed235b1096698bf81e"
   ]
  }
 ];

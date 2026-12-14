@@ -7,9 +7,7 @@
 - `index.html` 투표 화면 (시작 → 작품 고르기 → 완료 → 자동으로 처음 화면)
 - `config.js` Apps Script 웹 앱 주소를 넣는 곳
 - `data/works.js` 작품 목록 (제목·만든 사람·설명)
-- `images/` 작품 이미지
-  - 컵: `cup-01-front.png`(목록용 앞면), `cup-01-card.png`(A5 설명 카드 전체)
-  - 캐릭터: `char-1-1.png`, 2번은 `char-2-2.png`(3×3)까지
+- 작품 그림: Claude 투표 앱에 올린 파일을 그대로 불러와요 (data/works.js의 IMG_BASE)
 - `apps-script/Code.gs` 구글 시트에 붙여 넣는 서버 코드
 
 ## 1. 구글 시트 + Apps Script (10분)

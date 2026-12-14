@@ -90,6 +90,11 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,5vw,44px);l
 .dh h2{font-size:20px;line-height:1.3}
 .db{overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .db img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.figs{grid-template-columns:1fr}}
+figure{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
+figcaption{font-size:13px;font-weight:700;color:var(--muted)}
+.db figure img{max-height:60vh;object-fit:contain}
 .desc{background:var(--soft);border-radius:8px;padding:12px 14px;white-space:pre-line}
 .df{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
 
@@ -152,6 +157,7 @@ function inCat(c){return S.sel.filter(function(k){return byKey[k]&&byKey[k].cat=
 function lab(k){var w=byKey[k];return w?cat(w.cat).short+" "+w.no+"번":k}
 function wname(w){return w.cat==="char"?w.author:w.title}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},2800)}
+function src(id){return id?(window.IMG_BASE||"")+id:""}
 function imgTag(src,alt,w){return '<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy" onerror="this.outerHTML=\'<div class=ph><b>'+w.no+'</b>이미지 준비 중</div>\'">'}
 
 /* 서버 */
@@ -189,7 +195,7 @@ function pickHTML(){
     CATS.map(function(c){var ws=list(c.id);return '<section class="sec" style="--c:'+c.c+'"><div class="th"><div><div class="en">'+esc(c.who)+'</div><h2>'+esc(c.name)+'</h2></div><span class="muted">'+inCat(c.id).length+' / '+MAX+' 선택</span></div>'+
       '<div class="grid">'+ws.map(function(w){var on=S.sel.indexOf(w.key)>=0;
         return '<button type="button" class="card'+(on?' sel':'')+'" data-key="'+w.key+'" style="--c:'+c.c+'" aria-label="'+esc(c.short+' '+w.no+'번 '+wname(w))+' 자세히 보기">'+
-        '<div class="thumb">'+imgTag(w.thumb,"",w)+'</div><span class="badge">'+w.no+'</span>'+(on?'<span class="mark">선택</span>':'')+
+        '<div class="thumb">'+imgTag(src(w.cat==="cup"?w.front:(w.imgs||[])[0]),"",w)+'</div><span class="badge">'+w.no+'</span>'+(on?'<span class="mark">선택</span>':'')+
         '<div class="cbody"><div class="ctitle">'+esc(wname(w))+'</div><div class="cby">'+esc(w.cat==="char"?"":w.author)+'</div></div></button>'}).join("")+'</div></section>'}).join("");
 }
 function barHTML(){
@@ -231,8 +237,8 @@ function loadResult(pin){
 function openDlg(k){
   var w=byKey[k];if(!w)return;S.open=k;var c=cat(w.cat),on=S.sel.indexOf(k)>=0,full=!on&&inCat(w.cat).length>=MAX;
   var body=w.cat==="cup"
-    ?imgTag(w.card||w.thumb,c.short+" "+w.no+"번 작품 설명 카드",w)+'<div class="desc"><b>작품 설명</b>\n'+esc(w.desc)+'</div>'
-    :(w.imgs||[w.thumb]).map(function(s,i){return imgTag(s,c.short+" "+w.no+"번 디자인 "+(i+1),w)}).join("");
+    ?'<div class="figs"><figure><figcaption>고른 앞면 디자인</figcaption>'+imgTag(src(w.front),c.short+" "+w.no+"번 앞면",w)+'</figure><figure><figcaption>생성형 AI로 만든 3×3 시안</figcaption>'+imgTag(src(w.grid),c.short+" "+w.no+"번 3×3 시안",w)+'</figure></div><figure><figcaption>뒷면 로고</figcaption>'+imgTag(src(w.back),c.short+" "+w.no+"번 뒷면 로고",w)+'</figure><div class="desc"><b>작품 설명</b>\n'+esc(w.desc)+'</div>'
+    :(w.imgs||[]).map(function(s,i){return '<figure>'+imgTag(src(s),c.short+" "+w.no+"번 디자인 "+(i+1),w)+'</figure>'}).join("");
   $("ov").innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dT" style="--c:'+c.c+'"><div class="dh"><div class="no">'+w.no+'</div><div class="tt"><span class="small muted">'+esc(c.name)+'</span><h2 id="dT">'+esc(wname(w))+'</h2><span class="small muted">'+esc(w.cat==="char"?"":w.author)+'</span></div><button type="button" class="btn ghost" id="dClose">닫기</button></div>'+
     '<div class="db">'+body+'</div><div class="df"><span class="muted">'+c.short+' '+inCat(w.cat).length+' / '+MAX+' 선택</span>'+
     (full?'<span class="small" style="font-weight:700;color:var(--warn)">'+c.short+'은 2개를 이미 골랐어요. 고른 작품을 빼면 다시 고를 수 있어요.</span>':'<button type="button" class="btn big" id="dPick">'+(on?'선택 빼기':'이 작품 고르기')+'</button>')+'</div></div>';
