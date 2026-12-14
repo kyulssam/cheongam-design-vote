@@ -158,7 +158,7 @@ function lab(k){var w=byKey[k];return w?cat(w.cat).short+" "+w.no+"번":k}
 function wname(w){return w.cat==="char"?w.author:w.title}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},2800)}
 function src(id){return id?(window.IMG_BASE||"")+id:""}
-function imgTag(src,alt,w){return '<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy" onerror="this.outerHTML=\'<div class=ph><b>'+w.no+'</b>이미지 준비 중</div>\'">'}
+function imgTag(src,alt,w,crop){return '<img src="'+esc(src)+'" alt="'+esc(alt)+'"'+(crop?' style="object-view-box:'+esc(crop)+'"':'')+' loading="lazy" onerror="this.outerHTML=\'<div class=ph><b>'+w.no+'</b>이미지 준비 중</div>\'">'}
 
 /* 서버 */
 function api(params){
@@ -195,7 +195,7 @@ function pickHTML(){
     CATS.map(function(c){var ws=list(c.id);return '<section class="sec" style="--c:'+c.c+'"><div class="th"><div><div class="en">'+esc(c.who)+'</div><h2>'+esc(c.name)+'</h2></div><span class="muted">'+inCat(c.id).length+' / '+MAX+' 선택</span></div>'+
       '<div class="grid">'+ws.map(function(w){var on=S.sel.indexOf(w.key)>=0;
         return '<button type="button" class="card'+(on?' sel':'')+'" data-key="'+w.key+'" style="--c:'+c.c+'" aria-label="'+esc(c.short+' '+w.no+'번 '+wname(w))+' 자세히 보기">'+
-        '<div class="thumb">'+imgTag(src(w.cat==="cup"?w.front:(w.imgs||[])[0]),"",w)+'</div><span class="badge">'+w.no+'</span>'+(on?'<span class="mark">선택</span>':'')+
+        '<div class="thumb">'+imgTag(src(w.cat==="cup"?w.front:(w.imgs||[])[0]),"",w,w.crop)+'</div><span class="badge">'+w.no+'</span>'+(on?'<span class="mark">선택</span>':'')+
         '<div class="cbody"><div class="ctitle">'+esc(wname(w))+'</div><div class="cby">'+esc(w.cat==="char"?"":w.author)+'</div></div></button>'}).join("")+'</div></section>'}).join("");
 }
 function barHTML(){
