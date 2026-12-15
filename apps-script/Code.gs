@@ -16,7 +16,7 @@
 
 var VOTES = '투표';
 var SETTINGS = '설정';
-var COURSES = ['유초등', '중학', '고등', '전공', '교직원'];
+var COURSES = ['유초등', '중학', '고등', '전공', '교직원', '기타'];
 var MAX_PER_CAT = 2;
 var KEY_RE = /^(cup|char)-\d{1,2}$/;
 
