@@ -191,8 +191,8 @@ function startHTML(){
 }
 function pickHTML(){
   return '<div class="who"><div><b>'+esc(S.course)+' · '+esc(S.name)+'</b> <span class="muted small">님의 투표</span></div><button type="button" class="btn ghost" id="restart">처음으로</button></div>'+
-    '<div class="notice guide">작품을 누르면 <b>작품 설명</b>이 나와요. 마음에 들면 <b>이 작품 고르기</b>를 눌러요. 분야마다 <b>2개까지</b> 고를 수 있어요. 다 고르면 아래 <b>투표하기</b>를 눌러요.</div>'+
-    CATS.map(function(c){var ws=list(c.id);return '<section class="sec" style="--c:'+c.c+'"><div class="th"><div><div class="en">'+esc(c.who)+'</div><h2>'+esc(c.name)+'</h2></div><span class="muted">'+inCat(c.id).length+' / '+MAX+' 선택</span></div>'+
+    '<div class="notice guide">작품을 누르면 <b>작품 설명</b>이 나와요. 마음에 들면 <b>이 작품 고르기</b>를 눌러요. <b>컵과 캐릭터를 각각 1~2개씩</b> 골라요. 다 고르면 아래 <b>투표하기</b>를 눌러요.</div>'+
+    CATS.map(function(c){var ws=list(c.id);return '<section class="sec" id="sec-'+c.id+'" style="--c:'+c.c+'"><div class="th"><div><div class="en">'+esc(c.who)+'</div><h2>'+esc(c.name)+'</h2></div><span class="muted">'+inCat(c.id).length+' / '+MAX+' 선택</span></div>'+
       '<div class="grid">'+ws.map(function(w){var on=S.sel.indexOf(w.key)>=0;
         return '<button type="button" class="card'+(on?' sel':'')+'" data-key="'+w.key+'" style="--c:'+c.c+'" aria-label="'+esc(c.short+' '+w.no+'번 '+wname(w))+' 자세히 보기">'+
         '<div class="thumb">'+imgTag(src(w.cat==="cup"?w.front:(w.imgs||[])[0]),"",w,w.crop)+'</div><span class="badge">'+w.no+'</span>'+(on?'<span class="mark">선택</span>':'')+
@@ -261,8 +261,18 @@ function start(){
     S.sel=[];go("pick");
   }).catch(function(){m.textContent="인터넷 연결을 확인해 주세요."});
 }
+function needPopup(c){
+  S.open=null;
+  $("ov").innerHTML='<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="nT" style="--c:'+c.c+'"><div class="db" style="text-align:center;padding:28px 20px;gap:10px">'+
+    '<h2 id="nT" style="font-size:24px">'+esc(c.name)+'도 투표해 주세요!</h2>'+
+    '<p style="margin:0;font-size:17px">'+esc(c.name)+' 작품을 아직 고르지 않았어요.<br>'+esc(c.name)+'에서 마음에 드는 작품을 1~2개 골라 주세요.</p></div>'+
+    '<div class="df" style="justify-content:center"><button type="button" class="btn big" id="goCat" data-cat="'+c.id+'">'+esc(c.short)+' 고르러 가기</button></div></div>';
+  $("ov").hidden=false;var b=$("goCat");if(b)b.focus();
+}
 function submit(){
   if(S.busy||!S.sel.length)return;
+  var miss=CATS.filter(function(c){return !inCat(c.id).length})[0];
+  if(miss){needPopup(miss);return}
   if(!API){toast("Apps Script 주소가 없어서 저장할 수 없어요");return}
   S.busy=true;render();
   var list0=S.sel.slice();
@@ -286,6 +296,7 @@ document.addEventListener("click",function(e){
   if(t.closest("#dPick")){var k=S.open,i=S.sel.indexOf(k);if(i>=0)S.sel.splice(i,1);else if(inCat(byKey[k].cat).length<MAX)S.sel.push(k);closeDlg();render();return}
   if(t.closest("#clear")){S.sel=[];render();return}
   if(t.closest("#submit")){submit();return}
+  var gc=t.closest("#goCat");if(gc){$("ov").hidden=true;$("ov").innerHTML="";var sec=$("sec-"+gc.getAttribute("data-cat"));if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(t.closest("#restart")){reset();return}
   if(t.closest("#next")){reset();return}
   if(t.closest("#toResult")){S.result=null;go("result");var p=$("pinIn");if(p)p.focus();return}
