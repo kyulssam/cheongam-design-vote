@@ -328,7 +328,7 @@ function submit(){
   post({course:S.course,name:S.name,choices:list0}).then(function(r){
     if(r.ok){S.doneList=list0.map(lab).join(", ");S.sel=[];go("done");doneTimer=setTimeout(reset,DONE_MS);return}
     var e=r.error;
-    toast(e==="duplicate"?"이미 투표한 이름이에요.":e==="closed"?"지금은 투표 시간이 아니에요.":"저장하지 못했어요. 다시 눌러 주세요.");
+    toast(e==="duplicate"?"이미 투표한 이름이에요.":e==="closed"?"지금은 투표 시간이 아니에요.":e==="course"?"이 과정은 아직 저장할 수 없어요. 담당 선생님께 알려 주세요.":e==="name"?"이름을 다시 확인해 주세요.":"저장하지 못했어요. 다시 눌러 주세요.");
     if(e==="duplicate"||e==="closed")setTimeout(reset,2500);
   }).catch(function(){toast("인터넷 연결을 확인하고 다시 눌러 주세요.")}).then(function(){S.busy=false;if(S.screen==="pick")render()});
 }
