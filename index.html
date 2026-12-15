@@ -42,8 +42,8 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,5vw,44px);l
 .start h2{font-size:24px}
 .step{display:flex;flex-direction:column;gap:10px}
 .step .lab{font-weight:700;font-size:18px}
-.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:520px){.courses{grid-template-columns:repeat(2,1fr)}}
+.courses{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:520px){.courses{grid-template-columns:repeat(3,1fr)}}
 .course{border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:18px 8px;font-size:21px;font-weight:700}
 .course[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .name{font-size:24px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;width:100%;background:var(--soft)}
@@ -143,7 +143,7 @@ footer button{background:none;border:0;color:var(--muted);text-decoration:underl
 var API=(window.APP_CONFIG&&window.APP_CONFIG.API_URL||"").trim();
 var WORKS=(window.WORKS||[]).slice();
 var CATS=[{id:"cup",name:"달달카페 컵",short:"컵",who:"중학교",c:"var(--cup)"},{id:"char",name:"학교 캐릭터",short:"캐릭터",who:"고등·전공과",c:"var(--char)"}];
-var COURSES=["유초등","중학","고등","전공"];
+var COURSES=["유초등","중학","고등","전공","교직원"];
 var MAX=2, IDLE_MS=180000, DONE_MS=7000;
 var S={screen:"start",course:"",name:"",sel:[],busy:false,open:null,result:null,pin:""};
 var byKey={};WORKS.forEach(function(w){byKey[w.key]=w});
