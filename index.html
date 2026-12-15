@@ -141,6 +141,25 @@ figcaption{font-size:13px;font-weight:700;color:var(--muted)}
 .pc .pv small{font-family:var(--f-body);font-size:14px;color:var(--muted);margin-left:2px}
 .pempty{color:var(--muted);text-align:center;padding:30px 0}
 .ties{font-size:12px;color:var(--muted)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.stp{border:2px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
+.stp b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);align-items:center;justify-content:center;font-size:13px}
+.stp[aria-current="step"]{background:var(--c);border-color:var(--c);color:#fff}
+.stp[aria-current="step"] b{background:#fff;color:var(--c)}
+.stp.fin b{background:var(--ok);color:#fff}
+body.fit header,body.fit footer,body.fit #cfg{display:none}
+body.fit .wrap{padding-block:10px 0;gap:8px;max-width:1400px}
+body.fit .who{padding:8px 12px}
+.ghint{font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.ghint b{color:var(--ink)}
+.ghint .cnt{font-weight:700;color:var(--c)}
+.stage{display:grid;gap:8px;justify-content:center;align-content:start;overflow:auto}
+.stage .card{border-radius:10px}
+.stage .thumb{width:100%}
+.stage .cbody{padding:5px 8px 6px}
+.stage .ctitle{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .badge{min-width:28px;height:28px;font-size:15px;top:5px;left:5px}
+.stage .mark{top:5px;right:5px;font-size:12px}
 footer{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
 footer button{background:none;border:0;color:var(--muted);text-decoration:underline;padding:0}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:60;font-weight:700;max-width:90vw;text-align:center}
@@ -202,6 +221,8 @@ function render(){
   k.hidden=S.screen!=="pick";
   if(S.screen==="start")v.innerHTML=startHTML();
   else if(S.screen==="pick"){v.innerHTML=pickHTML();k.innerHTML=barHTML()}
+  document.body.classList.toggle("fit",S.screen==="pick");
+  if(S.screen==="pick")fitGrid();
   else if(S.screen==="done")v.innerHTML=doneHTML();
   else if(S.screen==="result")v.innerHTML=resultHTML();
   if(S.screen==="start"){var n=$("nameIn");if(n&&!S.course)return;if(n)n.focus()}
@@ -215,19 +236,39 @@ function startHTML(){
     '<div class="msg" id="startMsg" role="alert"></div>'+
     '<div><button type="button" class="btn big" id="startBtn">작품 보러 가기</button></div></section>';
 }
+function stepCat(){return cat(S.step||"cup")}
 function pickHTML(){
-  return '<div class="who"><div><b>'+esc(S.course)+' · '+esc(S.name)+'</b> <span class="muted small">님의 투표</span></div><button type="button" class="btn ghost" id="restart">처음으로</button></div>'+
-    '<div class="notice guide">작품을 누르면 <b>작품 설명</b>이 나와요. 마음에 들면 <b>이 작품 고르기</b>를 눌러요. <b>컵과 캐릭터를 각각 1~2개씩</b> 골라요. 다 고르면 아래 <b>투표하기</b>를 눌러요.</div>'+
-    CATS.map(function(c){var ws=list(c.id);return '<section class="sec" id="sec-'+c.id+'" style="--c:'+c.c+'"><div class="th"><div><div class="en">'+esc(c.who)+'</div><h2>'+esc(c.name)+'</h2></div><span class="muted">'+inCat(c.id).length+' / '+MAX+' 선택</span></div>'+
-      '<div class="grid">'+ws.map(function(w){var on=S.sel.indexOf(w.key)>=0;
+  var c=stepCat(),ws=list(c.id),n=inCat(c.id).length;
+  var steps=CATS.map(function(x,i){var cur=x.id===c.id,dn=!cur&&inCat(x.id).length>0;
+    return '<button type="button" class="stp'+(dn?' fin':'')+'" data-step="'+x.id+'" style="--c:'+x.c+'"'+(cur?' aria-current="step"':'')+'><b>'+(dn?'✓':(i+1))+'</b>'+esc(x.name)+'</button>'}).join("");
+  return '<div class="who"><div class="steps">'+steps+'</div><div style="display:flex;gap:10px;align-items:center"><b>'+esc(S.course)+' · '+esc(S.name)+'</b><button type="button" class="btn ghost" id="restart">처음으로</button></div></div>'+
+    '<div class="ghint" style="--c:'+c.c+'"><span>작품을 누르면 설명이 나와요. <b>이 작품 고르기</b>로 <b>'+esc(c.name)+'</b> 1~2개를 골라요.</span><span class="cnt">'+n+' / '+MAX+' 선택</span></div>'+
+    '<div class="stage" id="stage" style="--c:'+c.c+'">'+ws.map(function(w){var on=S.sel.indexOf(w.key)>=0;
         return '<button type="button" class="card'+(on?' sel':'')+'" data-key="'+w.key+'" style="--c:'+c.c+'" aria-label="'+esc(c.short+' '+w.no+'번 '+wname(w))+' 자세히 보기">'+
         '<div class="thumb">'+imgTag(src(w.cat==="cup"?w.front:(w.imgs||[])[0]),"",w,w.crop)+'</div><span class="badge">'+w.no+'</span>'+(on?'<span class="mark">선택</span>':'')+
-        '<div class="cbody"><div class="ctitle">'+esc(wname(w))+'</div><div class="cby">'+esc(w.cat==="char"?"":w.author)+'</div></div></button>'}).join("")+'</div></section>'}).join("");
+        '<div class="cbody"><div class="ctitle">'+esc(wname(w))+'</div></div></button>'}).join("")+'</div>';
 }
+function fitGrid(){
+  var g=$("stage"),k=$("kbar");if(!g)return;
+  var n=g.children.length,gap=8,T=30;
+  var W=g.clientWidth,H=window.innerHeight-g.getBoundingClientRect().top-(k&&!k.hidden?k.offsetHeight:0)-10;
+  var best=0,bc=1;
+  for(var cols=1;cols<=n;cols++){var rows=Math.ceil(n/cols);
+    var sz=Math.min((W-(cols-1)*gap)/cols,(H-(rows-1)*gap)/rows-T);
+    if(sz>best){best=sz;bc=cols}}
+  best=Math.floor(Math.max(best,64));
+  g.style.gridTemplateColumns="repeat("+bc+","+best+"px)";
+  g.style.maxHeight=Math.max(H,200)+"px";
+}
+window.addEventListener("resize",function(){if(S.screen==="pick")fitGrid()});
 function barHTML(){
-  var pips=CATS.map(function(c){var n=inCat(c.id).length,h='<span style="--c:'+c.c+'">'+c.short+' ';for(var i=0;i<MAX;i++)h+='<i class="pip'+(i<n?' on':'')+'"></i>';return h+'</span>'}).join("");
-  return '<div class="in"><div class="t"><div class="tally">'+pips+'</div>'+(S.sel.length?'<div class="sub">'+esc(S.sel.map(lab).join(", "))+'</div>':'<div class="sub">아직 고른 작품이 없어요</div>')+'</div>'+
-    '<div class="acts"><button type="button" class="btn ghost" id="clear"'+(S.sel.length?'':' disabled')+'>다시 고르기</button><button type="button" class="btn" id="submit"'+(S.sel.length&&!S.busy?'':' disabled')+'>'+(S.busy?'저장하는 중…':'투표하기')+'</button></div></div>';
+  var c=stepCat(),isCup=c.id==="cup";
+  var pips=CATS.map(function(x){var n=inCat(x.id).length,h='<span style="--c:'+x.c+'">'+x.short+' ';for(var i=0;i<MAX;i++)h+='<i class="pip'+(i<n?' on':'')+'"></i>';return h+'</span>'}).join("");
+  var right=isCup
+    ?'<button type="button" class="btn ghost" id="clear"'+(inCat("cup").length?'':' disabled')+'>컵 다시 고르기</button><button type="button" class="btn" id="nextStep"'+(inCat("cup").length?'':' disabled')+'>다음: 캐릭터 고르기 →</button>'
+    :'<button type="button" class="btn ghost" id="prevStep">← 컵 다시 보기</button><button type="button" class="btn" id="submit"'+(inCat("char").length&&!S.busy?'':' disabled')+'>'+(S.busy?'저장하는 중…':'투표하기')+'</button>';
+  return '<div class="in"><div class="t"><div class="tally">'+pips+'</div>'+(S.sel.length?'<div class="sub">'+esc(S.sel.map(lab).join(", "))+'</div>':'<div class="sub">'+(isCup?'마음에 드는 컵을 골라 주세요':'')+'</div>')+'</div>'+
+    '<div class="acts">'+right+'</div></div>';
 }
 function doneHTML(){
   return '<section class="done"><h2>투표 완료!</h2><p style="font-size:19px;margin:0">'+esc(S.name)+' 님, '+esc(S.doneList||"")+'에 투표했어요. 고마워요.</p>'+
@@ -301,13 +342,13 @@ function start(){
   var m=$("startMsg"),name=($("nameIn").value||"").replace(/\s+/g," ").trim();S.name=name;
   if(!S.course){m.textContent="과정을 먼저 골라 주세요.";return}
   if(!name){m.textContent="이름을 써 주세요.";$("nameIn").focus();return}
-  if(!API){S.sel=[];go("pick");return}
+  if(!API){S.sel=[];S.step="cup";go("pick");return}
   m.textContent="확인하는 중…";
   api({action:"check",course:S.course,name:name}).then(function(r){
     if(!r.ok){m.textContent="확인하지 못했어요. 다시 눌러 주세요.";return}
     if(!r.open){m.textContent="지금은 투표 시간이 아니에요.";return}
     if(r.voted){m.textContent=S.course+" "+name+" 님은 이미 투표했어요.";return}
-    S.sel=[];go("pick");
+    S.sel=[];S.step="cup";go("pick");
   }).catch(function(){m.textContent="인터넷 연결을 확인해 주세요."});
 }
 function needPopup(c){
@@ -333,7 +374,7 @@ function submit(){
   }).catch(function(){toast("인터넷 연결을 확인하고 다시 눌러 주세요.")}).then(function(){S.busy=false;if(S.screen==="pick")render()});
 }
 var doneTimer;
-function reset(){clearTimeout(doneTimer);S.course="";S.name="";S.sel=[];S.doneList="";go("start")}
+function reset(){clearTimeout(doneTimer);S.course="";S.name="";S.sel=[];S.step="cup";S.doneList="";go("start")}
 
 /* 이벤트 */
 document.addEventListener("click",function(e){
@@ -343,9 +384,12 @@ document.addEventListener("click",function(e){
   var card=t.closest(".card");if(card){openDlg(card.getAttribute("data-key"));return}
   if(t.closest("#dClose")||t===$("ov")){closeDlg();return}
   if(t.closest("#dPick")){var k=S.open,i=S.sel.indexOf(k);if(i>=0)S.sel.splice(i,1);else if(inCat(byKey[k].cat).length<MAX)S.sel.push(k);closeDlg();render();return}
-  if(t.closest("#clear")){S.sel=[];render();return}
+  if(t.closest("#clear")){var cc0=stepCat().id;S.sel=S.sel.filter(function(k){return byKey[k].cat!==cc0});render();return}
   if(t.closest("#submit")){submit();return}
-  var gc=t.closest("#goCat");if(gc){$("ov").hidden=true;$("ov").innerHTML="";var sec=$("sec-"+gc.getAttribute("data-cat"));if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});return}
+  var gc=t.closest("#goCat");if(gc){$("ov").hidden=true;$("ov").innerHTML="";S.step=gc.getAttribute("data-cat");render();return}
+  var sp=t.closest(".stp");if(sp){S.step=sp.getAttribute("data-step");render();return}
+  if(t.closest("#nextStep")){if(!inCat("cup").length){toast("컵을 1개 이상 골라 주세요.");return}S.step="char";render();return}
+  if(t.closest("#prevStep")){S.step="cup";render();return}
   if(t.closest("#restart")){reset();return}
   if(t.closest("#next")){reset();return}
   if(t.closest("#toResult")){S.result=null;go("result");var p=$("pinIn");if(p)p.focus();return}
